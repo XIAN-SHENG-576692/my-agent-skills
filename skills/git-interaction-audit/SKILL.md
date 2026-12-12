@@ -3,7 +3,7 @@ name: git-interaction-audit
 description: Opt-in Git commit-message journaling. Use only on explicit $git-interaction-audit invocation. Record human instructions and work in a private draft, excluding injected content and private paths. Commit only on explicit authorization. Verify before deletion.
 ---
 
-# Git Interaction Audit v1.0
+# Git Interaction Audit v1.1.0
 
 ## Cycle
 
