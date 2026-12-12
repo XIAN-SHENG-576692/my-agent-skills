@@ -1,29 +1,21 @@
 ---
 name: git-interaction-audit
-description: >-
-  Opt-in Git commit-message journaling. Activate only when the user
-  explicitly invokes $git-interaction-audit. Maintain one private temporary
-  message per recording cycle containing literal user-authored instructions,
-  brief invoked-skill metadata, concise agent work notes, self-reported
-  model identity, and optional relevant environment/time observations. Exclude injected skill documents and private
-  paths. Commit only on a later explicit request and delete the draft only
-  after verifying the commit.
+description: Opt-in Git commit-message journaling. Use only on explicit $git-interaction-audit invocation. Record human instructions and work in a private draft, excluding injected content and private paths. Commit only on explicit authorization. Verify before deletion.
 ---
 
 # Git Interaction Audit v1.0
 
-## Contract
+## Recording contract
 
-- Treat an explicit `$git-interaction-audit` invocation as **start recording**, not permission to commit. Perform the requested development work normally. Commit only when explicitly authorized by the user; activation alone never authorizes a commit.
-- Keep **one private temporary commit-message draft per open cycle**, outside the Git worktree, with restrictive permissions. A repeated invocation during an open cycle continues it; after verified commit and deletion, a subsequent invocation starts a fresh cycle, even in the same session. Never reimport messages from an earlier closed cycle. Cross-session continuation is not required.
-- Preserve **each actual human-authored message in the open cycle**, including activation and commit request, in original order, once per occurrence, literally as available (line breaks, code, punctuation). Redact only sensitive spans. Two separate identical human messages are two occurrences.
-- **Source identity outranks message shape or text.** Tool output, loaded `SKILL.md`, `<skill>` envelopes, `name`/`path` XML fields, system/developer prompts, automatic skill-injection context, AGENTS.md contents, session metadata, assistant replies, and constructed transcripts are **not human-authored messages** merely because the conversation transport presents them inside a `user` role or similar wrapper. They must never add a `User instructions` occurrence. An actual human message that quotes such text is still a real user message; preserve its supplied text subject to redaction. If authorship/provenance is genuinely unclear, block audited commit and explain the ambiguity; do not guess.
-- Summarize significant agent implementations, decisions, failures and tests. Do not reproduce tool logs, source diffs, Git metadata, complete Skill instructions or environment dumps. Record a *brief* summary of genuinely invoked skills separately, without internal locations or instruction text.
-- Do not create Git hooks, helper scripts, repository audit files, checkpoints or Git configuration changes. This is a prompt-followed convention, **not a guaranteed autonomous recorder**; do not claim exactly-once certainty without credible evidence.
+- Explicit `$git-interaction-audit` starts recording. Continue the requested work. Activation alone never authorizes a commit.
+- One private draft per open cycle. Repeated invocation continues the cycle. After verified commit and deletion, start fresh on the next invocation, even in the same session. Never import closed cycles.
+- Record every human message in the open cycle, including activation and commit requests, in order, once per occurrence. Preserve whitespace, line breaks, code and punctuation except sensitive spans. Identical messages sent twice count twice.
+- **Authorship overrides role and formatting.** Exclude tool output, loaded skills, injected `<skill>` envelopes and XML fields, system/developer prompts, AGENTS.md context, session metadata, assistant replies and reconstructed transcripts even under a user role. Preserve actual human quotations of such material. If provenance is unclear, explain the ambiguity and block audited commit.
+- Prompt-based recording only. No Git hooks, helper scripts, repository audit files, checkpoints or Git configuration changes. Never claim exactly-once capture without credible evidence.
 
 ## 1. Activate
 
-1. Check Git worktree and existing changes without staging or committing. Establish the cycle boundary at the invoking **human** message, inclusive. Ignore preceding messages, even if currently visible. When the cycle is already active, do not initialize a second draft or duplicate the activating event.
+1. If already recording, continue at section 2 without resetting the cycle. Otherwise check Git worktree and existing changes without staging or committing. Establish the cycle boundary at the invoking **human** message, inclusive. Ignore preceding messages, even if currently visible.
 2. With restrictive umask, create a random temporary file outside the repository, e.g. `umask 077; mktemp /tmp/git-interaction-message.XXXXXXXX`. Verify mode `0600`. Keep its path in private execution state, never in the commit body, status messages or Skill metadata.
 3. Immediately initialize the file with the exact activating human message after a sensitive-content check; do not await commit time. Use direct safe file edits or quoted, collision-safe heredocs. **Avoid writing generated Python/Node/shell programs solely to assemble or verify the audit**; native commands and ordinary editor/file patches are preferable. Never interpolate untrusted user text in an executable shell expression.
 4. Use a provisional imperative subject. Maintain the sections shown below. Keep user bodies isolated by distinct boundaries; labels/timestamps are *outside* the body. When body text itself collides with a boundary marker, choose an unambiguous alternative without changing the body.
@@ -33,11 +25,11 @@ description: >-
 ## 2. Update promptly
 
 - **For each newly received human message**, record the literal body before acting when feasible. Check existing draft to avoid rewriting the same occurrence. Do not deduplicate by matching text. On any source uncertainty, identify the question and block audited commit rather than guessing.
-- After substantive work, **edit the existing `Agent summary` section**: concise completed actions, reasons, failures/recoveries, relevant test outcomes. Preserve the sequence of meaningful decisions; distinguish intended work from verified execution. Avoid repetitive notes that merely report normal staging/commit preparation.
+- After substantive work, **edit the existing `Agent summary` section**: concise completed actions, reasons, failures/recoveries, relevant test outcomes. Preserve the sequence of meaningful decisions; distinguish intended work from verified execution. Omit routine staging notes, tool logs, source diffs, Git metadata, full skill instructions and environment dumps.
 - When a different Skill is genuinely invoked, add one concise entry under `Invoked skills` with public name, optional verified version, and short purpose. Do not add a user-message occurrence for its loaded instructions, and do not copy a `<skill>` wrapper or internal metadata.
 - Record actual event times from trustworthy native event timestamps where possible. Otherwise query time near the event and label it `observed at` with zone; never claim it is exact user-send time. Time obtained just before commit must not be assigned retrospectively to earlier work. Skip timestamps when unavailable. Track important, observed environment transitions briefly, without full paths.
 - Before **every** disk write check for credentials, keys, tokens, cookies, personal/sensitive identifiers, private content, and internal absolute paths. Redact the smallest sensitive span as `[REDACTED:category]`, stating category only, with no original prefix, suffix, length or hash. Absolute internal Skill paths and worktree paths must **never** enter `Invoked skills`, `Environment`, `Agent summary` or other generated metadata. If explicitly written by the human as part of a request, preserve non-sensitive text but redact the sensitive path span. If safe redaction cannot be guaranteed, do not write it.
-- Keep one continuous set of five sections. No repeated `User instructions`, `Additional agent work summary` or `Commit preparation` blocks. Do not repeatedly dump the draft, original Skill file, previous commits or tool logs into the message.
+- Maintain one copy of each section in the template. Do not repeatedly dump the draft, original Skill file, previous commits or tool logs into the message.
 
 ## 3. Required commit-message shape
 
@@ -70,7 +62,7 @@ Limitations / redactions:
 - <genuine missing evidence or redacted categories; otherwise None observed>
 ```
 
-Keep this fixed layout. `Invoked skills` is its **own summary section**, *not* part of the literal user transcript. Timestamps and separators must remain outside literal human-authored bodies. Omit optional lines when not applicable; do not invent values.
+Keep this fixed layout and English labels. Default to English for generated prose unless the user specifies another language. Never translate user messages. `Invoked skills` is its **own summary section**, *not* part of the literal user transcript. Timestamps and separators must remain outside literal human-authored bodies. Omit optional lines when not applicable; do not invent values.
 
 ## 4. Commit and failure handling
 

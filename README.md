@@ -1,23 +1,31 @@
 # My Agent Skills
 
-Reusable task instructions for AI assistants. No skills are currently included; the instructions below apply once skills are available.
+[Git Interaction Audit](skills/git-interaction-audit/SKILL.md) helps reviewers trace a Git change back to your instructions. It drafts a commit message with your verbatim requests, sensitive spans redacted, plus invoked skills, work performed, checks, model and limitations.
 
-## Installation
+## Install
 
-### Skills CLI
-
-With [Node.js](https://nodejs.org/) installed, run:
+- **Skills CLI** — install [Node.js](https://nodejs.org/), then run the command below. See [supported assistants and options](https://github.com/vercel-labs/skills).
+- **ZIP** — if published, download `git-interaction-audit.zip` from the [latest release](https://github.com/XIAN-SHENG-576692/my-agent-skills/releases/latest) and import it into an assistant that supports skill uploads. Private repositories require access.
 
 ```bash
 npx skills add XIAN-SHENG-576692/my-agent-skills
 ```
 
-See [Skills CLI](https://github.com/vercel-labs/skills) for supported assistants and options.
+## Use Git Interaction Audit
 
-### ZIP download
+In a Git worktree, start recording with your task.
 
-After a release is published, download a skill ZIP from the [latest release](https://github.com/XIAN-SHENG-576692/my-agent-skills/releases/latest) and import it into an assistant that supports skill uploads. Private repositories require access.
+```text
+$git-interaction-audit
+Fix the broken link in README.md.
+```
 
-## Use a skill
+Continue in the same session. Ask to review the private draft before committing. **Your recorded instructions become part of Git history.** Check redactions and completeness. Recording relies on the assistant following instructions, with no automatic hook or guaranteed cross-session recovery.
 
-Ask your assistant to use the installed skill by name and supply the input described in its instructions. Review the output before sharing.
+When ready, explicitly authorize the commit.
+
+```text
+Commit only README.md using the audit draft.
+```
+
+The skill includes the commit request, verifies the saved message and paths, then deletes the draft on success. A failed commit or verification leaves the draft available for recovery. Invoke the skill again after success to start a fresh record.
