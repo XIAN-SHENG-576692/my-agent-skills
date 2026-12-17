@@ -2,6 +2,8 @@
 
 [Git Interaction Audit](skills/git-interaction-audit/SKILL.md) helps reviewers trace a Git change back to your instructions. It drafts a commit message with your verbatim requests, sensitive spans redacted, plus invoked skills, work performed, checks, model and limitations.
 
+[Compact Docs](skills/compact-docs/SKILL.md) helps you write concise, LLM-first documentation. Invoke `$compact-docs` when drafting or tightening documentation that needs to preserve context, constraints, and actionable details.
+
 ## Install
 
 - **Skills CLI** — install [Node.js](https://nodejs.org/), then run the command below. See [supported assistants and options](https://github.com/vercel-labs/skills).
