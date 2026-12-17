@@ -4,6 +4,8 @@
 
 [Compact Docs](skills/compact-docs/SKILL.md) helps you write concise, LLM-first documentation. Invoke `$compact-docs` when drafting or tightening documentation that needs to preserve context, constraints, and actionable details.
 
+[Parse Content](skills/parse-content/SKILL.md) turns supplied material into standalone technical files for LLM implementation. Invoke `$parse-content` to organize content and mark missing details explicitly.
+
 ## Install
 
 - **Skills CLI** — install [Node.js](https://nodejs.org/), then run the command below. See [supported assistants and options](https://github.com/vercel-labs/skills).
