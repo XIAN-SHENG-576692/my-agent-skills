@@ -9,7 +9,7 @@ description: Distill supplied content into standalone, actionable technical file
 
 - `assets/`: Content assets (exclude large files from Git).
 - `docs/`: Detailed documentation.
-- `README.md`: Strict, user-focused entry point and routing reference, containing a lookup list of `<Topic/Intent>: [<Name>](<Path>)` entries.
+- `README.md`: Strict entry point and routing reference for LLMs, structured as a lookup list of `<Topic/Intent>: [<Name>](<Path>)` entries.
 
 ## Workflow
 

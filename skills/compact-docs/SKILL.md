@@ -9,5 +9,6 @@ description: Create or revise concise, LLM-first documentation. Use when asked t
 - Minimize tokens and redundancy.
 - Maximize semantic density.
 - Prefer structured data and fragments over prose.
+- Partition outputs using appropriate file formats.
 - Preserve accuracy, context, constraints and actionable meaning without ambiguity or information loss.
 - Never hard-wrap lines.
