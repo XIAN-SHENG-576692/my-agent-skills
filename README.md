@@ -8,6 +8,8 @@
 
 [Harness Engineering](skills/harness-engineering/SKILL.md) defines a repository layout for LLM entry points, routing indexes, and supporting documentation. Invoke `$harness-engineering` when setting up that layout.
 
+[C99 Library Generator](skills/c99-library-generator/SKILL.md) guides the design and implementation of Jinja2 generators for C99 libraries. Invoke `$c99-library-generator` for type-specific functions, compile-time overrides, and concrete or prefix-only releases.
+
 ## Install
 
 - **Skills CLI** — install [Node.js](https://nodejs.org/), then run the command below. See [supported assistants and options](https://github.com/vercel-labs/skills).
